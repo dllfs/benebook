@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Donations</li>
+      </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h2">Donations</h1>
+      <a href="/donations/new" class="btn btn-primary">Add New Donation</a>
+    </div>
+
+    <% if (donations && donations.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Donor</th>
+              <th>Book</th>
+              <th>Quantity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% donations.forEach(donation => { %>
+              <tr>
+                <td><%= donation.donation_id %></td>
+                <td><%= new Date(donation.donation_time).toLocaleString() %></td>
+                <td><%= donation.donor_name %></td>
+                <td><%= donation.book_title %></td>
+                <td><%= donation.donation_quantity %></td>
+                <td>
+                  <a href="/donations/<%= donation.donation_id %>" class="btn btn-sm btn-info">View</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="alert alert-info">
+        No donation records. Please add a donation.
+      </div>
+    <% } %>
+    
+    <div class="mt-4">
+      <a href="/" class="btn btn-outline-secondary">Return to Home</a>
+    </div>
+  </div>
+</body>
+</html>
